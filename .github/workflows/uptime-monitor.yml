@@ -9,7 +9,7 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: jog
     timeout-minutes: 5
     env:
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}

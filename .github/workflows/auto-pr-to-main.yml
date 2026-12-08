@@ -21,7 +21,7 @@ on:
       - tofik/*
 jobs:
   create-pull-request:
-    runs-on: warp-ubuntu-latest-arm64-4x
+    runs-on: jog
     continue-on-error: true
     permissions:
       pull-requests: write

@@ -18,7 +18,7 @@ permissions:
 jobs:
   detect-version:
     name: Detect Version
-    runs-on: ubuntu-latest
+    runs-on: jog
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag_name: ${{ steps.version.outputs.tag_name }}
@@ -302,7 +302,7 @@ jobs:
   build-linux:
     name: Build Linux (.AppImage, .deb)
     needs: detect-version
-    runs-on: ubuntu-latest
+    runs-on: jog
     defaults:
       run:
         working-directory: packages/device-agent
@@ -355,7 +355,7 @@ jobs:
   release:
     name: Create GitHub Release
     needs: [detect-version, build-macos, build-windows, build-linux]
-    runs-on: ubuntu-latest
+    runs-on: jog
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -424,7 +424,7 @@ jobs:
   upload-s3:
     name: Upload to S3
     needs: [detect-version, build-macos, build-windows, build-linux]
-    runs-on: ubuntu-latest
+    runs-on: jog
     environment: ${{ needs.detect-version.outputs.s3_env }}
     steps:
       - name: Download all artifacts

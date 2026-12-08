@@ -34,7 +34,7 @@ jobs:
   release:
     name: Publish Chrome extension
     if: ${{ github.ref == 'refs/heads/release' }}
-    runs-on: warp-ubuntu-latest-arm64-4x
+    runs-on: jog
     steps:
       - name: Checkout
         uses: actions/checkout@v4
