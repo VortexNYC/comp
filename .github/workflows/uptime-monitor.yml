@@ -30,9 +30,6 @@ jobs:
           }
           check "comp-api"   https://api.comp.vortex.nyc/v1/health
           check "comp-app"   https://comp.vortex.nyc/
-          check "seal-api"   https://api.seal.nyc/health
-          check "seal-app"   https://app.seal.nyc/
-          check "pile"       https://pile.nyc/health
           check "vortex-api" https://api.vortex.nyc/health
           check "veil"       https://veil.nyc/health
 

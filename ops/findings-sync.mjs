@@ -10,7 +10,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const COMP_API = (process.env.COMP_API_URL ?? 'https://api.comp.vortex.nyc').replace(/\/$/, '');
-const PILE_API = (process.env.PILE_BASE_URL ?? 'https://pile.nyc').replace(/\/$/, '');
+const PILE_API = (process.env.PILE_BASE_URL ?? '').replace(/\/$/, '');
+if (!PILE_API) {
+  console.error('PILE_BASE_URL is required (e.g. https://pile.example.com)');
+  process.exit(1);
+}
 const PILE_KEY = process.env.PILE_API_KEY;
 const PILE_WORKSPACE = 'org_vortex_main';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
